@@ -24,6 +24,7 @@ export default defineConfig({
       TAMABLE_API_URL: envField.string({ context: 'server', access: 'secret', default: 'https://api.tamable.app/api/v1' }),
       TAMABLE_READ_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       TAMABLE_WEBHOOK_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      TAMABLE_IP_HEADER: envField.string({ context: 'server', access: 'secret', optional: true }),
       DEPLOY_HOOK_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
