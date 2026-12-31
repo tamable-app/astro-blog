@@ -7,6 +7,7 @@ It gives you:
 - Posts at `/blog/{slug}`, with tags, series, reading time, cover images and the SEO fields you set in Tamable (title, description, canonical URL, Open Graph, JSON-LD)
 - Tag pages at `/blog/tags/{tag}` and series pages at `/blog/series` and `/blog/series/{slug}`. Every blog page lives under `/blog`, and the kit's `postPath`, `seriesPath` and `tagPath` build these addresses. A post's slug can never be one of the kit's `RESERVED_SLUGS` (such as `series`, `tags`, `tag`, `feed` or `page`), so a section under `/blog` never collides with a post
 - Draft previews at `/preview/{token}`: never cached, never indexed
+- A signup form for getting posts by email, on the home page and under each post, shown while signups are on for the site in Tamable
 - An RSS feed (`/rss.xml`), a sitemap and `robots.txt`
 - 301 redirects for posts you renamed in Tamable, and optionally for the addresses of an old Ghost blog
 - A deploy webhook that checks Tamable's signature before asking your host to rebuild
@@ -61,6 +62,7 @@ Set these on your host. They're read when the site builds and when the server st
 |---|---|
 | `TAMABLE_READ_KEY` | The site's read key. Keep it out of the repo |
 | `TAMABLE_WEBHOOK_SECRET` | The deploy webhook's signing secret |
+| `TAMABLE_IP_HEADER` | Only behind a CDN: the header it puts the visitor's address in (`cf-connecting-ip` on Cloudflare, `x-nf-client-connection-ip` on Netlify), used to limit one visitor's signups |
 | `DEPLOY_HOOK_URL` | Your host's build hook: a URL that starts a new build when called with `POST` (Forge, Netlify, Vercel, Cloudflare Pages...) |
 | `TAMABLE_API_URL` | Only if you don't use `https://api.tamable.app/api/v1` |
 | `SITE_URL` | The canonical address, with no trailing slash. Falls back to `url` in `site.config.ts` |
@@ -88,6 +90,7 @@ Redirects are worked out once, when the site builds, so the live server never as
 ## Make it yours
 
 - **Name, author and links:** `site.config.ts`. This is also where you turn on Ghost redirects if you're moving from Ghost.
+- **Signup form:** its words are `newsletter` in `site.config.ts`. It asks this site's `/api/newsletter`, which talks to Tamable with the read key.
 - **Colors, fonts and sizes:** `src/styles/tokens.css`. Every color comes from a variable there, for light and dark. Inter and JetBrains Mono are self-hosted from Fontsource and imported in `src/layouts/Layout.astro`.
 - **Post body styles:** `src/styles/prose.css`. In development, `/dev/blocks` shows every block Tamable can send.
 - **About page:** `src/pages/about.astro`.

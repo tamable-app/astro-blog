@@ -1,6 +1,7 @@
 ---
 import { isoDay, tagPath, type PostPage } from '@tamable/blog-kit'
 import SeriesNav from './SeriesNav.astro'
+import SignupForm from './SignupForm.astro'
 
 interface Props {
   post: PostPage
@@ -28,6 +29,7 @@ const { post, preview = false } = Astro.props
   {/* Tamable's HTML goes through its own schema and is served as published. */}
   <div class="prose" set:html={post.html} />
   {post.seriesNav && <SeriesNav nav={post.seriesNav} />}
+  {!preview && <div class="after-post"><SignupForm /></div>}
 </article>
 
 <script>
@@ -88,5 +90,9 @@ const { post, preview = false } = Astro.props
     height: auto;
     border: 1px solid var(--border);
     border-radius: var(--radius);
+  }
+
+  .after-post {
+    margin-top: 64px;
   }
 </style>

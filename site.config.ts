@@ -12,6 +12,11 @@ export default {
     github: '',
     email: '',
   },
+  // The signup form, which shows only while signups are on for this site in Tamable (Settings › Sites).
+  newsletter: {
+    title: 'Get new posts by email',
+    text: 'New posts from this blog, in your inbox. Unsubscribe whenever you like.',
+  },
   // Turn on when moving from Ghost: its /{slug}/, /tag/, /author/ and /rss/ addresses get 301s.
   ghostRedirects: false,
 }

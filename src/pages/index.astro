@@ -2,6 +2,7 @@
 import site from '../../site.config'
 import PostList from '../components/PostList.astro'
 import SeriesCard from '../components/SeriesCard.astro'
+import SignupForm from '../components/SignupForm.astro'
 import Layout from '../layouts/Layout.astro'
 import { content } from '../lib/content'
 
@@ -21,6 +22,8 @@ const series = await content.seriesSummaries()
       <PostList posts={latest} />
       <a href="/blog" class="all">All posts →</a>
     </section>
+
+    <div class="signup"><SignupForm /></div>
 
     {series.length > 0 && (
       <section aria-labelledby="series" class="series">
@@ -62,6 +65,10 @@ const series = await content.seriesSummaries()
     margin: 0 0 8px;
     font-size: 20px;
     font-weight: 600;
+  }
+
+  .signup:has(> :not([hidden])) {
+    padding-bottom: 96px;
   }
 
   .series {

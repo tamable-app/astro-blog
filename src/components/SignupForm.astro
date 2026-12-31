@@ -1,0 +1,130 @@
+---
+import site from '../../site.config'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<section class:list={['signup', className]} aria-labelledby="signup-title" data-signup hidden>
+  <h2 id="signup-title" class="title">{site.newsletter.title}</h2>
+  <p class="text">{site.newsletter.text}</p>
+  <form class="form">
+    <label class="visually-hidden" for="signup-email">Your email address</label>
+    <input id="signup-email" class="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+    {/* Only scripts fill this in. */}
+    <span class="visually-hidden" aria-hidden="true">
+      <input name="leave-empty" type="text" tabindex="-1" autocomplete="off">
+    </span>
+    <button class="button" type="submit">Subscribe</button>
+  </form>
+  <p class="message" role="status"></p>
+</section>
+
+<script>
+  import { createSignupForm, SIGNUP_MESSAGES } from '@tamable/blog-kit/signup-form'
+
+  const section = document.querySelector<HTMLElement>('[data-signup]')
+  const form = section?.querySelector('form')
+  const button = section?.querySelector('button')
+  const message = section?.querySelector<HTMLElement>('[role="status"]')
+
+  if (section && form && button && message) {
+    const signup = createSignupForm('/api/newsletter')
+
+    // Shows only while signups are open for the site in Tamable, which it asks when the page opens.
+    void signup.load().then((open) => {
+      section.hidden = !open
+    })
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const fields = new FormData(form)
+      button.disabled = true
+      button.textContent = 'Sending…'
+      message.textContent = ''
+      const outcome = await signup.submit({ email: String(fields.get('email') ?? ''), website: String(fields.get('leave-empty') ?? '') })
+      message.textContent = SIGNUP_MESSAGES[outcome]
+      form.hidden = outcome === 'sent'
+      button.disabled = false
+      button.textContent = 'Subscribe'
+    })
+  }
+</script>
+
+<style>
+  .signup[hidden],
+  .form[hidden] {
+    display: none;
+  }
+
+  .signup {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .title {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .text {
+    margin: 0;
+    color: var(--text-soft);
+  }
+
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .email {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+  }
+
+  .email::placeholder {
+    color: var(--muted);
+  }
+
+  .button {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .message {
+    margin: 14px 0 0;
+    color: var(--text-body);
+  }
+
+  .message:empty {
+    display: none;
+  }
+</style>
